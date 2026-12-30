@@ -4,6 +4,16 @@ Lightweight customer support AI agent built with n8n, Groq (`openai/gpt-oss-120b
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    U["Customer Chat Message"] --> T["Chat Trigger"]
+    T --> A["AI Agent (n8n)"]
+    A <--> M["Groq Chat Model (openai/gpt-oss-120b)"]
+    A <--> G["HTTP Request Tool (GetOrderData)"]
+    G --> API["Orders REST API (X-API-KEY)"]
+    A --> R["Grounded Answer in Chat"]
+```
+
 - **Trigger**: Chat Trigger (`When chat message received`)
 - **Agent**: n8n AI Agent node connected to Groq Chat Model
 - **Tool**: `GetOrderData` HTTP Request tool for querying order records (price, quantity, category, assigned employee, status)
